@@ -1,6 +1,6 @@
 const excuses = [
   "My cat ate my internet",
-  "My keyboard is on strike",
+  "My keyboard is on strike"
   "I was debugging my coffee"
 ];
 
