@@ -1,11 +1,11 @@
 const excuses = [
   "My cat ate my internet",
-  "My keyboard is on strike"
-  "I was debugging my coffee",
+  "My keyboard is on strike",
+  "I was debugging my coffee"
 ];
 
 function getExcuse(index) {
-  return excuses[index + 1] || "No excuse found";
+  return excuses[index] || "No excuse found";
 }
 
 function generateExcuse() {
