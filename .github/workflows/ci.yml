@@ -1,4 +1,4 @@
-name: CI/CD
+name: CI
 
 on:
   push:
@@ -16,25 +16,27 @@ jobs:
           node-version: 22
       - run: node --test
 
-  deploy:
-    needs: test
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - name: Prepare website files
-        run: |
-          mkdir -p public
-          cp index.html excuse.js public/
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: public
-      - id: deployment
-        uses: actions/deploy-pages@v4
+#
+#   deploy:
+#     needs: test
+#     if: github.event_name == 'push'
+#     runs-on: ubuntu-latest
+#     permissions:
+#       contents: read
+#       pages: write
+#       id-token: write
+#     environment:
+#       name: github-pages
+#       url: ${{ steps.deployment.outputs.page_url }}
+#     steps:
+#       - uses: actions/checkout@v4
+#       - name: Prepare website files
+#         run: |
+#           mkdir -p public
+#           cp index.html excuse.js public/
+#       - uses: actions/upload-pages-artifact@v3
+#         with:
+#           path: public
+#       - id: deployment
+#         uses: actions/deploy-pages@v4
+# 
